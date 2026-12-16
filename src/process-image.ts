@@ -7,7 +7,7 @@ const bucketName = process.env.STP_IMAGES_BUCKET_NAME!;
 const SIZES = [
   { name: 'thumb', width: 150 },
   { name: 'medium', width: 600 },
-  { name: 'large', width: 1200 }
+  { name: 'large', width: 1200 },
 ];
 
 const handler = async (event: { Records: Array<{ s3: { bucket: { name: string }; object: { key: string } } }> }) => {
@@ -31,8 +31,8 @@ const handler = async (event: { Records: Array<{ s3: { bucket: { name: string };
           Bucket: bucketName,
           Key: destKey,
           Body: resized,
-          ContentType: 'image/jpeg'
-        })
+          ContentType: 'image/jpeg',
+        }),
       );
 
       console.log(`Created ${size.name} (${size.width}px): ${destKey}`);

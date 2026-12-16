@@ -26,7 +26,7 @@ app.get('/images', async (c) => {
   const images = (result.Contents || []).map((obj) => ({
     key: obj.Key,
     size: obj.Size,
-    lastModified: obj.LastModified?.toISOString()
+    lastModified: obj.LastModified?.toISOString(),
   }));
 
   return c.json({ images });
@@ -41,6 +41,11 @@ app.get('/download-url', async (c) => {
   return c.json({ downloadUrl: url });
 });
 
-app.get('/', (c) => c.json({ service: 's3-image-processor', endpoints: ['GET /upload-url?filename=x', 'GET /images', 'GET /download-url?key=x'] }));
+app.get('/', (c) =>
+  c.json({
+    service: 's3-image-processor',
+    endpoints: ['GET /upload-url?filename=x', 'GET /images', 'GET /download-url?key=x'],
+  }),
+);
 
 export const handler = handle(app);
